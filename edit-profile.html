@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Page</title>
+
+  <link rel="stylesheet" href="./index.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./script/script.js" defer></script>
+  <script src="./script/theme.js" defer></script>
+
+  <style>
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200">
+
+  <!-- Header Section -->
+  <header class="flex items-center justify-between bg-gray-800 text-white py-4 px-6 shadow-md">
+    <div class="text-xl font-bold">My Profile</div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container mx-auto mt-10 p-6">
+    <div class="bg-white dark:bg-gray-800 shadow-md rounded-md p-6">
+      <h1 class="text-2xl font-bold mb-4">User Profile</h1>
+
+      <div id="profile-info">
+        <p><strong>Name:</strong> <span id="profile-name">John Doe</span></p>
+        <p><strong>Email:</strong> <span id="profile-email">john.doe@example.com</span></p>
+        <div class="my-4">
+          <img id="current-profile-picture" src="https://via.placeholder.com/100" alt="Profile Picture"
+            class="profile-picture-preview">
+        </div>
+        <button id="edit-button" onclick="toggleEditMode()"
+          class="mt-6 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+          Edit Profile
+        </button>
+      </div>
+
+      <div id="edit-form" class="hidden">
+        <!-- Profile Picture Upload -->
+        <div class="mb-4 text-center">
+          <img id="profile-picture-preview" src="https://via.placeholder.com/100" alt="Profile Picture Preview"
+            class="profile-picture-preview mb-4">
+          <label for="profile-picture" class="block text-sm font-bold mb-2">Profile Picture</label>
+          <input type="file" id="profile-picture" name="profile-picture" accept="image/*"
+            class="w-full p-2 border rounded" onchange="previewProfilePicture(event)">
+        </div>
+
+        <!-- Name Field -->
+        <div class="mb-4">
+          <label for="edit-name" class="block text-sm font-bold mb-2">Name</label>
+          <input type="text" id="edit-name" name="name" class="w-full p-2 border rounded" value="John Doe">
+        </div>
+
+        <!-- Email Field -->
+        <div class="mb-4">
+          <label for="edit-email" class="block text-sm font-bold mb-2">Email</label>
+          <input type="email" id="edit-email" name="email" class="w-full p-2 border rounded"
+            value="john.doe@example.com">
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex justify-end space-x-4">
+          <button type="button" onclick="toggleEditMode()"
+            class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-500">
+            Cancel
+          </button>
+          <button id="save-button" onclick="saveProfile()"
+            class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleEditMode() {
+      const profileInfo = document.getElementById('profile-info');
+      const editForm = document.getElementById('edit-form');
+      const editButton = document.getElementById('edit-button');
+
+      if (editForm.classList.contains('hidden')) {
+        editForm.classList.remove('hidden');
+        profileInfo.classList.add('hidden');
+        editButton.textContent = 'Save';
+      } else {
+        editForm.classList.add('hidden');
+        profileInfo.classList.remove('hidden');
+        editButton.textContent = 'Edit Profile';
+      }
+    }
+
+    function saveProfile() {
+      const name = document.getElementById('edit-name').value;
+      const email = document.getElementById('edit-email').value;
+
+      document.getElementById('profile-name').textContent = name;
+      document.getElementById('profile-email').textContent = email;
+
+      toggleEditMode();
+    }
+
+    function previewProfilePicture(event) {
+      const reader = new FileReader();
+      reader.onload = function () {
+        const preview = document.getElementById('profile-picture-preview');
+        preview.src = reader.result;
+
+        const currentPicture = document.getElementById('current-profile-picture');
+        currentPicture.src = reader.result;
+      };
+      reader.readAsDataURL(event.target.files[0]);
+    }
+  </script>
+
+</body>
+
+</html>
