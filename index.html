@@ -1,104 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gaming Login & Signup</title>
-
-  <link rel="stylesheet" href="./index.css" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./script/script.js" defer></script>
-  <script src="./script/theme.js" defer></script>
-  
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./script/supabase.js"></script>
-  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vertexa — Watch, Play, Repeat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vx.css">
 </head>
-
-<body class="flex items-center justify-center min-h-screen dark-theme-bg transition-colors duration-500 ease-in-out">
-
-  <!-- Theme Toggle Button -->
-  <div class="absolute top-5 right-5">
-    <button onclick="toggleTheme()"
-      class="px-4 py-2 font-semibold text-sm rounded-lg bg-gray-800 text-white hover:bg-gray-600 dark:bg-gray-200 dark:text-black dark:hover:bg-gray-400">
-      Toggle Theme
-    </button>
-  </div>
-
-  <!-- Main Container -->
-  <div
-    class="w-full max-w-md p-8 space-y-6 bg-opacity-90 backdrop-blur-lg rounded-lg shadow-2xl border transition-colors duration-500 ease-in-out"
-    style="background-color: rgba(255, 255, 255, 0.1);">
-
-    <!-- Login Tab -->
-    <div id="login-tab">
-      <h2 class="text-4xl font-extrabold text-center text-dark-theme tracking-widest">LOGIN</h2>
-
-      <form class="space-y-4">
-        <div>
-          <label class="block text-sm font-medium text-dark-theme" for="username">Username</label>
-          <input type="text" id="username"
-            class="w-full px-4 py-2 mt-1 bg-gray-800 text-dark-theme rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
-            placeholder="Enter your username" />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-dark-theme" for="password">Password</label>
-          <input type="password" id="password"
-            class="w-full px-4 py-2 mt-1 bg-gray-800 text-dark-theme rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
-            placeholder="Enter your password" />
-        </div>
-        <div class="flex items-center justify-between text-sm text-dark-theme">
-          <label class="flex items-center">
-            <input type="checkbox" class="mr-2 rounded bg-gray-700 border-gray-600 focus:ring-2 focus:ring-pink-500">
-            Remember me
-          </label>
-          <a href="#" class="hover:underline">Forgot password?</a>
-        </div>
-        <button onclick="loginFormAction()"
-          class="w-full py-2 mt-4 text-lg font-semibold btn-dark rounded-lg hover:bg-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-500">
-          Login
-        </button>
-      </form>
-
-      <p class="text-center text-dark-theme">Don't have an account? <button onclick="toggleTab('signup-tab')"
-          class="text-dark-theme hover:underline">Register</button></p>
+<body>
+<div class="auth">
+  <section class="art">
+    <div class="logo"><i>V</i><span>VERTEXA</span></div>
+    <div>
+      <h1>Watch. Play.<br><span>Level up.</span></h1>
+      <p>Gameplay videos, gaming Shorts and quick browser games, all in one place.</p>
     </div>
-
-    <!-- Signup Tab -->
-    <div id="signup-tab" class="hidden-tab">
-      <h2 class="text-4xl font-extrabold text-center text-dark-theme tracking-widest">SIGN UP</h2>
-
-      <form action="#" class="space-y-4">
-        <div>
-          <label class="block text-sm font-medium text-dark-theme" for="signup-username">Username</label>
-          <input type="text" id="signup-username"
-            class="w-full px-4 py-2 mt-1 bg-gray-800 text-dark-theme rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
-            placeholder="Enter your username" />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-dark-theme" for="signup-email">Email</label>
-          <input type="email" id="signup-email"
-            class="w-full px-4 py-2 mt-1 bg-gray-800 text-dark-theme rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
-            placeholder="Enter your email" />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-dark-theme" for="signup-password">Password</label>
-          <input type="password" id="signup-password"
-            class="w-full px-4 py-2 mt-1 bg-gray-800 text-dark-theme rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500"
-            placeholder="Create a password" />
-        </div>
-        <button onclick="signupFormAction()"
-          class="w-full py-2 mt-4 text-lg font-semibold btn-dark rounded-lg hover:bg-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-500">
-          Sign Up
-        </button>
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+  <section class="box">
+    <div class="card">
+      <h2 style="font-size:30px">Welcome to Vertexa</h2>
+      <p style="margin:4px 0 0">Sign in to start watching and playing.</p>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-login" aria-selected="true" type="button">Log in</button>
+        <button role="tab" id="t-signup" aria-selected="false" type="button">Sign up</button>
+      </div>
+      <form id="f-login" novalidate>
+        <div class="fld"><label for="le">Email</label><input class="inp" id="le" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="fld"><label for="lp">Password</label><input class="inp" id="lp" type="password" autocomplete="current-password" placeholder="Your password"></div>
+        <p class="err" id="lerr" role="alert"></p>
+        <button class="btn pr" style="width:100%" type="submit">Log in</button>
       </form>
-
-      <p class="text-center text-dark-theme">Already have an account? <button onclick="toggleTab('login-tab')"
-          class="text-dark-theme hover:underline">Login</button></p>
+      <form id="f-signup" novalidate hidden>
+        <div class="fld"><label for="sn">Name</label><input class="inp" id="sn" autocomplete="name" placeholder="Your gamer name"></div>
+        <div class="fld"><label for="se">Email</label><input class="inp" id="se" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="fld"><label for="sp">Password</label><input class="inp" id="sp" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div>
+        <p class="err" id="serr" role="alert"></p>
+        <button class="btn pr" style="width:100%" type="submit">Create account</button>
+      </form>
+      <div class="or">or</div>
+      <button class="btn" style="width:100%" id="guest" type="button">Continue as guest</button>
+      <p class="note">Demo project: accounts are saved in this browser only.</p>
     </div>
-  </div>
+  </section>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/auth.js"></script>
+<script>
+{
+  if (VX.user()) location.replace('homepage.html');
+  document.getElementById('thumbs').innerHTML = VX_VIDEOS.filter((v, i) => i % 4 == 0).slice(0, 6).map(v => `<img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="">`).join('');
+  const tl = document.getElementById('t-login'), ts = document.getElementById('t-signup'), fl = document.getElementById('f-login'), fs = document.getElementById('f-signup');
+  const tab = s => { tl.setAttribute('aria-selected', !s); ts.setAttribute('aria-selected', s); fl.hidden = s; fs.hidden = !s };
+  tl.onclick = () => tab(false); ts.onclick = () => tab(true);
+  if (location.hash == '#signup') tab(true);
+  fl.onsubmit = async e => { e.preventDefault(); const m = await VX.login(le.value, lp.value); lerr.textContent = m; if (!m) location.href = 'homepage.html' };
+  fs.onsubmit = async e => { e.preventDefault(); const m = await VX.signup(sn.value, se.value, sp.value); serr.textContent = m; if (!m) location.href = 'homepage.html' };
+  document.getElementById('guest').onclick = () => { VX.guest(); location.href = 'homepage.html' };
+}
+</script>
 </body>
-
 </html>
